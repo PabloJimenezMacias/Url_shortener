@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Acortador de URLs</title></head>
+<body>
+    <h1>Acorta tu URL</h1>
+    <form method="POST">
+        <input type="url" name="url" placeholder="https://..." required>
+        <button type="submit">Acortar</button>
+    </form>
+    {% if short_url %}
+        <p>Tu URL corta: <a href="{{ short_url }}">{{ short_url }}</a></p>
+    {% endif %}
+</body>
+</html>
