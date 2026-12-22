@@ -81,7 +81,17 @@ Copia el enlace corto generado y compártelo.
 
 Al visitar el enlace corto, serás redirigido automáticamente a la URL original.
 
+## Despliegue
 
+Este proyecto está desplegado en Render:
+https://acortador-urls.onrender.com
+
+### Desplegar tu propia copia
+1. Haz fork de este repositorio
+2. Crea una cuenta en [Render](https://render.com)
+3. Conecta tu repo y configura:
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `gunicorn app:app`
 
 # Rutas disponibles
 
