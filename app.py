@@ -24,3 +24,17 @@ def index():
         db.session.commit()
         short_url = request.host_url + codigo
     return render_template('index.html', short_url=short_url)
+
+@app.route('/<codigo>')
+def redirigir(codigo):
+    url_obj = URL.query.filter_by(short_code=codigo).first()
+    if url_obj is None:
+        abort(404)
+    url_obj.clicks += 1
+    db.session.commit()
+    return redirect(url_obj.original_url)
+
+if __name__ == '__main__':
+    with app.app_context():
+        db.create_all()
+    app.run(debug=True)
