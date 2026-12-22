@@ -6,6 +6,9 @@ app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///shortener.db'
 db.init_app(app)
 
+with app.app_context():
+    db.create_all()
+
 def generar_codigo(longitud=6):
     caracteres = string.ascii_letters + string.digits
     while True:
