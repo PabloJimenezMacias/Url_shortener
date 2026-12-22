@@ -3,52 +3,94 @@
 Un acortador de URLs sencillo construido con Flask y SQLAlchemy. Permite convertir URLs largas en enlaces cortos únicos, con conteo de clics.
 
 # Características
+
 Genera códigos cortos aleatorios y únicos para cualquier URL
+
 Redirección automática del código corto a la URL original
+
 Contador de clics por enlace
+
 Base de datos SQLite (fácil de migrar a PostgreSQL/MySQL)
 
 #️ Tecnologías
+
 Python 3
+
 Flask
+
 Flask-SQLAlchemy
+
 SQLite
 
 # Instalación
 Clona el repositorio:
+
 bash
+
 git clone https://github.com/tu-usuario/url-shortener.git
+
 cd url-shortener
+
 Crea un entorno virtual e instálalo:
+
 bash
+
 python -m venv venv
+
 source venv/bin/activate  # En Windows: venv\Scripts\activate
+
 pip install -r requirements.txt
+
 Ejecuta la aplicación:
+
 bash
+
 python app.py
+
 Abre tu navegador en http://127.0.0.1:5000
 
+
+
 # Estructura del proyecto
+
+
 url_shortener/
+
 ├── app.py              # Lógica principal y rutas de Flask
+
 ├── models.py            # Modelo de la base de datos
+
 ├── templates/
+
 │   └── index.html       # Formulario e interfaz de usuario
+
 ├── requirements.txt
+
 ├── shortener.db          # Base de datos (se genera automáticamente)
+
 └── README.md
 
+
 # Uso
+
 Pega la URL larga que quieres acortar en el formulario de la página principal.
+
 Haz clic en "Acortar".
+
 Copia el enlace corto generado y compártelo.
+
 Al visitar el enlace corto, serás redirigido automáticamente a la URL original.
 
+
+
 #️ Rutas disponibles
+
 Ruta	Método	Descripción
+
 /	GET, POST	Formulario para crear un nuevo enlace corto
+
 /<codigo>	GET	Redirige al usuario a la URL original
+
 
 # Licencia
 
