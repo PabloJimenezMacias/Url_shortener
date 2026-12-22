@@ -12,15 +12,15 @@ Contador de clics por enlace
 
 Base de datos SQLite (fácil de migrar a PostgreSQL/MySQL)
 
-#️ Tecnologías
+# Tecnologías
 
-Python 3
+**Python 3**
 
-Flask
+**Flask**
 
-Flask-SQLAlchemy
+**Flask-SQLAlchemy**
 
-SQLite
+**SQLite**
 
 # Instalación
 Clona el repositorio:
@@ -83,13 +83,25 @@ Al visitar el enlace corto, serás redirigido automáticamente a la URL original
 
 
 
-#️ Rutas disponibles
+# Rutas disponibles
 
 Ruta	Método	Descripción
 
 /	GET, POST	Formulario para crear un nuevo enlace corto
 
 /<codigo>	GET	Redirige al usuario a la URL original
+
+## Nota técnica
+
+Este proyecto usa SQLite como base de datos, lo cual es ideal para desarrollo 
+local y demos pequeñas. Sin embargo, en el plan gratuito de Render el sistema 
+de archivos es efímero: cada vez que el servicio se "duerme" por inactividad 
+y vuelve a despertar, la base de datos se reinicia y los enlaces guardados 
+se pierden.
+
+Para un entorno de producción real, lo recomendable sería migrar a una base 
+de datos persistente como PostgreSQL (Render ofrece una instancia gratuita). 
+Se deja como una posible mejora futura del proyecto.
 
 
 # Licencia
